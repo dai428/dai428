@@ -1,9 +1,34 @@
-# 代益泉 · AI 应用开发
+# Yiquan Dai (代益泉) · Open-Source Maintainer & AI Application Engineer
+
+> **English Summary** — Graduate researcher in Optical Engineering (Xi'an University of Posts & Telecommunications) building open-source **AI Agent tooling** and **evaluation-driven RAG systems**.
+>
+> - **Primary Maintainer · [`@zhangwansen123/dsh-skill-switch`](https://github.com/dai428/dsh-skill-switch)** — Per-session skill switch & level-filtering plugin for DeepSeek Harness (zero runtime dependencies, published on [npm](https://www.npmjs.com/package/@zhangwansen123/dsh-skill-switch), listed in [`awesome-dsh-plugin` #16753](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/16753), Releases `v1.0.0`–`v1.0.1`).
+> - **Author · [`optics-rag-agent`](https://github.com/dai428/optics-rag-agent)** ([English Docs](https://github.com/dai428/optics-rag-agent/blob/main/README_EN.md)) — LangGraph Agentic RAG + hybrid retrieval + CrossEncoder reranking with ablation probes, 86 backend tests, and 44 frontend Vitest cases (`v0.1.0`).
+> - **Author · [`ai-trip-planner`](https://github.com/dai428/ai-trip-planner)** — Candidate-pool-verified travel planner (FastAPI + Vue 3 + TypeScript, 92 test functions / 106 cases).
+
+---
+
+## 代益泉 · AI 应用开发
 
 光学工程硕士在读（西安邮电大学），主动转向 **大模型应用开发**。
 
 我的做法是「**先建评测、再谈优化**」——每个优化结论都配可复现的数字和代价说明，
-而不是只说「效果更好了」。两个项目都开源，代码和评测脚本可直接查看。
+而不是只说「效果更好了」。核心项目均已开源，代码、测试与评测脚本可直接查看。
+
+---
+
+## 🔧 dsh-skill-switch · DeepSeek Harness 会话级技能开关插件
+
+> 为 DeepSeek Harness（DSH）提供**单会话级技能常驻开关与多档位过滤**，不用每轮重复喊指令，也不改磁盘上的 `SKILL.md`。
+
+[![GitHub](https://img.shields.io/badge/GitHub-dsh--skill--switch-blue)](https://github.com/dai428/dsh-skill-switch)
+[![npm](https://img.shields.io/npm/v/@zhangwansen123/dsh-skill-switch)](https://www.npmjs.com/package/@zhangwansen123/dsh-skill-switch)
+[![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2ea44f)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/16753)
+`JavaScript (ESM)` `Node.js` `DeepSeek Harness Plugin` `Zero Dependencies`
+
+- **机制设计**：基于 `ctx.systemPrompt.section()` 在会话作用域覆写常驻提示段，直接通过 `ctx.skills.get()` 读取已安装技能正文；关闭即恢复按需触发，零磁盘侵入
+- **单真源持久化**：所有开关动作落为 `/skill-switch <skill> <on|off> [level]` 会话命令记录，支持 resume / fork 无损还原
+- **分发与验证**：已发布 npm 包 `@zhangwansen123/dsh-skill-switch`（`v1.0.1`）、GitHub Releases 与 `awesome-dsh-plugin` 插件市场（PR #16753 已合并），附 5 组可运行测试套件（`test/`）
 
 ---
 
@@ -13,6 +38,8 @@
 > **不是「能跑通」的玩具——每一层优化都有可复现的评测数字兜底。**
 
 [![repo](https://img.shields.io/badge/GitHub-optics--rag--agent-blue)](https://github.com/dai428/optics-rag-agent)
+[![English README](https://img.shields.io/badge/Docs-English%20README-informational)](https://github.com/dai428/optics-rag-agent/blob/main/README_EN.md)
+[![Release](https://img.shields.io/github/v/release/dai428/optics-rag-agent)](https://github.com/dai428/optics-rag-agent/releases)
 `Python` `LangGraph` `LangChain` `ChromaDB` `BGE` `FastAPI` `React + TypeScript`
 
 **核心结果**（20 题自建评测集，14 篇真实光学语料）
@@ -78,4 +105,4 @@
 
 ---
 
-<sub>另在研：硕士课题为 **宽波段宽温域双 LCVR 斯托克斯偏振计的双目标优化设计**（CN × BCPN 双目标 Pareto + 免权重膝点，温度纳入自变量），把「先用模型量化问题、再优化」的习惯从科研带到了工程。</sub>
+<sub>另在研：硕士课题为 **宽波段宽温域双 LCVR 斯托克斯偏振计的多目标优化设计**（噪声/波长/温度三重工况同时优化，CN × BCPN 联合评价 + Pareto 免权重膝点），把「先用模型量化问题、再优化」的习惯从科研带到了工程。</sub>
